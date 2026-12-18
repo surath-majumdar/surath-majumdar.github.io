@@ -41,6 +41,7 @@ table{border-collapse:collapse;width:100%;margin-top:10px}th,td{text-align:left;
 @media(max-width:640px){thead{display:none}tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}td{border:0;padding:2px 0}td:first-child{font-weight:700}}
 .life{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.5vw,32px);margin-top:14px}.life div{border-top:4px solid var(--teal);padding-top:10px}.life div.ci{border-color:var(--claret)}.life ul{margin:6px 0 0;padding-left:18px}.life li{margin-bottom:5px}
 @media(max-width:760px){.life{grid-template-columns:minmax(0,1fr)}}
+.dech{margin-top:34px;font-size:22px}.dec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:12px}.dec div{background:var(--panel);border-radius:10px;padding:14px 16px;border-top:3px solid var(--claret)}.dec p{margin:6px 0 0;font-size:15px}@media(max-width:900px){.dec{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.dec{grid-template-columns:minmax(0,1fr)}}
 details{margin-top:22px;border-top:1px solid var(--rule);padding-top:14px}summary{cursor:pointer;font-weight:800;font-size:18px}
 footer{border-top:1px solid var(--rule)}footer p{color:var(--soft);font-size:15px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -83,15 +84,13 @@ footer{border-top:1px solid var(--rule)}footer p{color:var(--soft);font-size:15p
    </ul>
   </div>
   <div class="side">
-   <h3>What the video shows</h3>
+   <h3>What the video proves</h3>
    <ul>
-    <li>Request to a governed, deployed HTTPS service in <b>2 min 17 s</b> (measured)</li>
-    <li>OPA policy check before any repo exists; FinOps cost-center guardrail</li>
-    <li>Forgotten test blocked before the push; <code>make gen-test</code> writes it</li>
-    <li>CI signs in to Vault with OIDC: no stored secrets</li>
-    <li>Terraform plan must pass the FinOps policy before apply</li>
-    <li>Argo CD reverts a manual change on its own (self-healing)</li>
-    <li>HTTPS and Grafana metrics for every service, no developer code</li>
+    <li>Request to a governed HTTPS service in <b>2 min 17 s</b> (measured)</li>
+    <li>Policy checks before any repo exists, again locally, and again in CI</li>
+    <li>A forgotten test is blocked; the platform writes it</li>
+    <li>No stored secrets; FinOps policy on infrastructure</li>
+    <li>Manual drift reverted by GitOps; HTTPS and metrics built in</li>
    </ul>
    <h3>Built with</h3>
    <p>Backstage · Spring Boot · GitHub Actions · OPA / Conftest · Gitleaks · Trivy · Vault · Terraform · Argo CD · Traefik · cert-manager · Prometheus · Grafana · Kubernetes</p>
@@ -101,6 +100,17 @@ footer{border-top:1px solid var(--rule)}footer p{color:var(--soft);font-size:15p
    </div>
   </div>
  </div>
+
+ <h3 class="dech">Why it is built this way</h3>
+ <div class="dec">
+  <div><b>One golden path before many</b><p>Prove the pattern end to end before copying it; demand for new templates is what justifies growing the platform team.</p></div>
+  <div><b>Governance in its own repo, pulled at run time</b><p>One source of rules, owned by the governance team; a policy change reaches every service on its next run.</p></div>
+  <div><b>Decentralized ownership, central guardrails</b><p>Teams own their services, the platform team owns the paved road, governance owns the rules.</p></div>
+  <div><b>Developer experience: fast feedback locally, enforcement in CI</b><p>A one-line change should not wait for a full CI/CD run to be tested. The same checks answer in seconds on the laptop, then run again in CI, where they cannot be skipped and every run is recorded.</p></div>
+  <div><b>Built-in test automation</b><p>The platform writes a baseline test for every new endpoint and runs the suite; it never overwrites a developer's tests, and a gate blocks any endpoint without one.</p></div>
+  <div><b>Observability and HTTPS built in, not bolted on</b><p>Every service is scraped by Prometheus and visible in Grafana from its first deployment, and gets a certificate automatically; developers write none of it.</p></div>
+ </div>
+ <p class="vnote" style="margin-top:8px">Each decision is written up as an <a href="https://github.com/surath-majumdar/platform-core/tree/main/docs/adr">architecture decision record</a>.</p>
 
  <details>
   <summary>The problems it solves, and how</summary>
