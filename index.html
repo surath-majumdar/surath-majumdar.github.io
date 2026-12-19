@@ -13,7 +13,8 @@
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#e8f0f8,#0f1b2d);--panel:light-dark(#f7fafd,#16263d);--ink:light-dark(#14202e,#e8eef6);--soft:light-dark(#4f5d6e,#9fb0c4);--rule:light-dark(#c8d6e6,#2a3d57);--teal:light-dark(#0b6e7a,#4fb8c1);--claret:light-dark(#b45309,#f5a524)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif}
+html,body{max-width:100%}img,video{max-width:100%;height:auto}h1,h2,h3,p,li,td,th,a,button{overflow-wrap:break-word}.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
 .band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
 .wrap{max-width:1180px;margin:0 auto}
 h1,h2{font-weight:800;line-height:1.08;margin:0 0 14px}h1{font-size:clamp(34px,5vw,56px)}h2{font-size:clamp(26px,3vw,36px)}
@@ -114,7 +115,7 @@ footer{border-top:1px solid var(--rule)}footer p{color:var(--soft);font-size:15p
 
  <details>
   <summary>The problems it solves, and how</summary>
-  <table><thead><tr><th>Problem</th><th>How DevCenter solves it</th><th>Concept</th></tr></thead><tbody>
+  <div class="tscroll"><table><thead><tr><th>Problem</th><th>How DevCenter solves it</th><th>Concept</th></tr></thead><tbody>
    <tr><td>New services take days to set up, and every team does it differently</td><td>A self-service template creates app and infra repos, registers the owning team and deploys to dev</td><td>Golden path</td></tr>
    <tr><td>Governance is a manual review that slows teams down</td><td>OPA policies run at creation, on every change and in CI; the rules live in a centrally owned repo</td><td>Policy as code</td></tr>
    <tr><td>Secrets leak into code; CI holds long-lived credentials</td><td>Gitleaks locally and in CI; CI signs in to Vault with OIDC and mints a short-lived GitHub App token</td><td>DevSecOps</td></tr>
@@ -123,7 +124,7 @@ footer{border-top:1px solid var(--rule)}footer p{color:var(--soft);font-size:15p
    <tr><td>Monitoring is added late, if at all</td><td>Every service is scraped automatically; metrics appear in Grafana</td><td>Observability</td></tr>
    <tr><td>Manual changes drift from what was approved</td><td>Platform add-ons are declared in Git; Argo CD reverts drift</td><td>GitOps</td></tr>
    <tr><td>Ownership disputes slow everything down</td><td>One owner per repo and folder (CODEOWNERS) and owning teams in the catalog</td><td>Decentralized ownership</td></tr>
-  </tbody></table>
+  </tbody></table></div>
   <div class="life">
    <div><h3>Day 0 · create</h3><ul><li>OPA/Conftest before any repo exists</li><li>FinOps policy on the first infrastructure apply</li><li>Owning team recorded in the catalog</li></ul></div>
    <div class="ci"><h3>Day 1 · change</h3><ul><li>Local: Gitleaks, Trivy, endpoint-test gate, tests</li><li>CI: Vault OIDC, central OPA policies, gates, tests, audit trail</li><li>Infra CI: plan, FinOps policy, apply</li></ul></div>
