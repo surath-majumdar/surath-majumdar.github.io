@@ -42,7 +42,7 @@ table{border-collapse:collapse;width:100%;margin-top:10px}th,td{text-align:left;
 @media(max-width:640px){thead{display:none}tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}td{border:0;padding:2px 0}td:first-child{font-weight:700}}
 .life{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.5vw,32px);margin-top:14px}.life div{border-top:4px solid var(--teal);padding-top:10px}.life div.ci{border-color:var(--claret)}.life ul{margin:6px 0 0;padding-left:18px}.life li{margin-bottom:5px}
 @media(max-width:760px){.life{grid-template-columns:minmax(0,1fr)}}
-.dech{margin-top:34px;font-size:22px}.dec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:12px}.dec div{background:var(--panel);border-radius:10px;padding:14px 16px;border-top:3px solid var(--claret)}.dec p{margin:6px 0 0;font-size:15px}@media(max-width:900px){.dec{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.dec{grid-template-columns:minmax(0,1fr)}}
+.probs td:last-child{font-weight:700}.concepts td:first-child{font-weight:700;width:26%}.dech{margin-top:34px;font-size:22px}.dec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:12px}.dec div{background:var(--panel);border-radius:10px;padding:14px 16px;border-top:3px solid var(--claret)}.dec p{margin:6px 0 0;font-size:15px}@media(max-width:900px){.dec{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.dec{grid-template-columns:minmax(0,1fr)}}
 details{margin-top:22px;border-top:1px solid var(--rule);padding-top:14px}summary{cursor:pointer;font-weight:800;font-size:18px}
 footer{border-top:1px solid var(--rule)}footer p{color:var(--soft);font-size:15px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -52,11 +52,11 @@ footer{border-top:1px solid var(--rule)}footer p{color:var(--soft);font-size:15p
 
 <header class="band"><div class="wrap">
  <div class="who">Surath Majumdar · Senior Platform Engineer</div>
- <h1>Platforms that make the right way the easy way</h1>
- <p class="lead">I build self-service platforms with governance built in: golden paths, automated test generation and execution, policy as code, GitOps and secure-by-default delivery, so teams ship fast and the organization stays compliant without a ticket queue.</p>
+ <h1>Engineering the path to production</h1>
+ <p class="lead">Designed with an architect's foresight, built with a developer's empathy, backed by engineering depth in data, cloud and distributed systems.</p>
  <p>Below are two working projects, each with a short silent, captioned demo video.</p>
  <ul class="chips">
-  <li>Internal developer platforms</li><li>Automated test generation</li><li>Policy as code (OPA)</li><li>GitOps (Argo CD)</li><li>Kafka / Confluent</li><li>Terraform</li><li>Kubernetes</li><li>Vault</li><li>FinOps guardrails</li>
+  <li>Internal developer platform</li><li>Golden paths</li><li>Shift-left</li><li>Automated testing</li><li>Policy as code (OPA)</li><li>GitOps (Argo CD)</li><li>Kubernetes</li><li>Terraform</li><li>Vault</li><li>FinOps guardrails</li><li>Kafka / Confluent</li>
  </ul>
  <div class="links">
   <a href="https://www.linkedin.com/in/surath-majumdar/">LinkedIn</a>
@@ -68,7 +68,8 @@ footer{border-top:1px solid var(--rule)}footer p{color:var(--soft);font-size:15p
 <section class="band project" id="devcenter"><div class="wrap">
  <span class="tag">Project 1</span>
  <h2>DevCenter: a governed internal developer platform</h2>
- <p>A Backstage portal with one golden path done properly: a developer requests a Spring Boot service and gets an app repo, an infrastructure repo and a running HTTPS service with monitoring, with governance enforced at every stage. Every new endpoint gets a test written and run automatically, and because tests are never deleted or overwritten, they grow into a regression suite that runs on every push. Built and run end to end on Kubernetes in a home lab, designed the way an enterprise platform team would run it.</p>
+ <p class="lead">Self-service with governance built in: a developer goes from request to a working, governed service in minutes, without a ticket queue.</p>
+ <p>A developer portal built on Backstage, with one golden path done properly: a developer requests a Spring Boot service and gets an app repo, an infrastructure repo and a running HTTPS service with monitoring, with governance enforced at every stage. Every new endpoint gets a test written and run automatically, and because tests are never deleted or overwritten, they grow into a regression suite that runs on every push. Built and run end to end on Kubernetes in a home lab, designed the way an enterprise platform team would run it.</p>
  <div class="grid">
   <div>
    <video id="v-devcenter" controls preload="metadata" playsinline poster="img/devcenter-poster.jpg">
@@ -102,6 +103,26 @@ footer{border-top:1px solid var(--rule)}footer p{color:var(--soft);font-size:15p
   </div>
  </div>
 
+ <h3 class="dech">What problems platform engineering solves, and how</h3>
+  <div class="tscroll"><table class="probs"><thead><tr><th>Problem</th><th>How DevCenter solves it</th><th>Concept</th></tr></thead><tbody>
+   <tr><td>New services take days to set up, and every team does it differently</td><td>One form scaffolds an app repo, an infrastructure repo, a catalog entry and an Argo CD registration, with build, tests, scans, policies, HTTPS, metrics and ownership already wired in</td><td>Self-service, scaffolding, golden path</td></tr>
+   <tr><td>Developers wait on a CI/CD run to test even a one-line change</td><td>Inner loop on the developer's machine: plain HTTP, hot reload, checks in seconds. Outer loop in CI/CD: the same checks enforced, recorded and deployed</td><td>Inner loop / outer loop, developer experience (DevEx)</td></tr>
+   <tr><td>Problems are found late, in CI or after deployment</td><td>Caught before the push, on the developer's machine: governance checks, secret and password scanning (Gitleaks), container scanning (Trivy), endpoint test coverage and the regression suite. CI repeats them where they cannot be skipped</td><td>Shift-left</td></tr>
+   <tr><td>New endpoints ship without tests, and changes break existing ones unnoticed</td><td><code>make gen-test</code> writes a baseline test for every untested endpoint and the suite runs on every push; tests are never overwritten or deleted, so they grow into a regression suite. A gate fails locally and in CI otherwise</td><td>Automated tests &amp; regression (built-in test coverage)</td></tr>
+   <tr><td>Governance is a manual review that slows teams down</td><td>OPA policies run at creation, on every change and in CI; the rules live in a centrally owned repo</td><td>Policy as code</td></tr>
+   <tr><td>Secrets leak into code; developers handle credentials; CI holds long-lived ones</td><td>Gitleaks locally and in CI. Developers never handle a secret or write code to fetch one. CI signs in to Vault with OIDC and gets a short-lived token that is never stored or exported; runtime credentials are synced from Vault</td><td>DevSecOps, zero-touch secrets (zero-copy in CI)</td></tr>
+   <tr><td>Cloud cost cannot be traced to a team</td><td>A valid <code>cost-center</code> label is required; the Terraform plan is checked before apply</td><td>FinOps</td></tr>
+   <tr><td>Monitoring is added late, if at all</td><td>Every service is scraped automatically; metrics appear in Grafana</td><td>Observability</td></tr>
+   <tr><td>Manual changes drift from what was approved</td><td>Platform add-ons are declared in Git; Argo CD reverts drift</td><td>GitOps, from ClickOps to GitOps</td></tr>
+   <tr><td>Ownership disputes slow everything down</td><td>One owner per repo and folder (CODEOWNERS) and owning teams in the catalog</td><td>Decentralized ownership</td></tr>
+  </tbody></table></div>
+  <div class="life">
+   <div><h3>Day 0 · create</h3><ul><li>OPA/Conftest before any repo exists</li><li>FinOps policy on the first infrastructure apply</li><li>Owning team recorded in the catalog</li></ul></div>
+   <div class="ci"><h3>Day 1 · change</h3><ul><li>Local: Gitleaks, Trivy, endpoint-test gate, tests</li><li>CI: Vault OIDC, central OPA policies, gates, tests, audit trail</li><li>Infra CI: plan, FinOps policy, apply</li></ul></div>
+   <div><h3>Day 2 · run</h3><ul><li>Argo CD self-healing for platform add-ons</li><li>Certificates issued and renewed automatically</li><li>Per-service metrics in Grafana</li></ul></div>
+  </div>
+  <p style="margin-top:16px">Known gaps and their enterprise targets are listed openly in <a href="https://github.com/surath-majumdar/platform-core/blob/main/idp/KNOWN_GAPS.md">KNOWN_GAPS.md</a>.</p>
+
  <h3 class="dech">Why it is built this way</h3>
  <div class="dec">
   <div><b>One golden path before many</b><p>Prove the pattern end to end before copying it; demand for new templates is what justifies growing the platform team.</p></div>
@@ -113,24 +134,18 @@ footer{border-top:1px solid var(--rule)}footer p{color:var(--soft);font-size:15p
  </div>
  <p class="vnote" style="margin-top:8px">Each decision is written up as an <a href="https://github.com/surath-majumdar/platform-core/tree/main/docs/adr">architecture decision record</a>.</p>
 
+
  <details>
-  <summary>The problems it solves, and how</summary>
-  <div class="tscroll"><table><thead><tr><th>Problem</th><th>How DevCenter solves it</th><th>Concept</th></tr></thead><tbody>
-   <tr><td>New services take days to set up, and every team does it differently</td><td>A self-service template creates app and infra repos, registers the owning team and deploys to dev</td><td>Golden path</td></tr>
-   <tr><td>Governance is a manual review that slows teams down</td><td>OPA policies run at creation, on every change and in CI; the rules live in a centrally owned repo</td><td>Policy as code</td></tr>
-   <tr><td>Secrets leak into code; CI holds long-lived credentials</td><td>Gitleaks locally and in CI; CI signs in to Vault with OIDC and mints a short-lived GitHub App token</td><td>DevSecOps</td></tr>
-   <tr><td>New endpoints ship without tests, and changes break existing ones unnoticed</td><td><code>make gen-test</code> writes a baseline test for every untested endpoint; a gate fails locally and in CI otherwise. The tests accumulate and run on every push as a regression suite</td><td>Test automation, shift-left</td></tr>
-   <tr><td>Cloud cost cannot be traced to a team</td><td>A valid <code>cost-center</code> label is required; the Terraform plan is checked before apply</td><td>FinOps</td></tr>
-   <tr><td>Monitoring is added late, if at all</td><td>Every service is scraped automatically; metrics appear in Grafana</td><td>Observability</td></tr>
-   <tr><td>Manual changes drift from what was approved</td><td>Platform add-ons are declared in Git; Argo CD reverts drift</td><td>GitOps</td></tr>
-   <tr><td>Ownership disputes slow everything down</td><td>One owner per repo and folder (CODEOWNERS) and owning teams in the catalog</td><td>Decentralized ownership</td></tr>
-  </tbody></table></div>
-  <div class="life">
-   <div><h3>Day 0 · create</h3><ul><li>OPA/Conftest before any repo exists</li><li>FinOps policy on the first infrastructure apply</li><li>Owning team recorded in the catalog</li></ul></div>
-   <div class="ci"><h3>Day 1 · change</h3><ul><li>Local: Gitleaks, Trivy, endpoint-test gate, tests</li><li>CI: Vault OIDC, central OPA policies, gates, tests, audit trail</li><li>Infra CI: plan, FinOps policy, apply</li></ul></div>
-   <div><h3>Day 2 · run</h3><ul><li>Argo CD self-healing for platform add-ons</li><li>Certificates issued and renewed automatically</li><li>Per-service metrics in Grafana</li></ul></div>
-  </div>
-  <p style="margin-top:16px">Known gaps and their enterprise targets are listed openly in <a href="https://github.com/surath-majumdar/platform-core/blob/main/idp/KNOWN_GAPS.md">KNOWN_GAPS.md</a>.</p>
+  <summary>What each stakeholder gets</summary>
+ <div class="tscroll"><table class="concepts"><thead><tr><th>Stakeholder</th><th>What they get</th></tr></thead><tbody>
+  <tr><td>Developers</td><td>Self-service in minutes, fast local feedback, tests written and run for them</td></tr>
+  <tr><td>Platform team</td><td>One golden path, GitOps, clear ownership boundaries</td></tr>
+  <tr><td>Security</td><td>No stored secrets, secret and container scans before the push, HTTPS by default</td></tr>
+  <tr><td>Governance and audit</td><td>Policy as code at every stage, every pipeline run recorded</td></tr>
+  <tr><td>Finance</td><td>A cost center required on every service and its infrastructure</td></tr>
+  <tr><td>Operations</td><td>Monitoring from the first deployment, self-healing platform add-ons</td></tr>
+  <tr><td>Leadership</td><td>Faster delivery with control built in, measured from request to running service</td></tr>
+ </tbody></table></div>
  </details>
 </div></section>
 
