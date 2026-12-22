@@ -53,10 +53,10 @@ footer{border-top:1px solid var(--rule)}footer p{color:var(--soft);font-size:15p
 <header class="band"><div class="wrap">
  <div class="who">Surath Majumdar · Senior Platform Engineer</div>
  <h1>Platforms that make the right way the easy way</h1>
- <p class="lead">I build self-service platforms with governance built in: golden paths, policy as code, GitOps and secure-by-default delivery, so teams ship fast and the organization stays compliant without a ticket queue.</p>
+ <p class="lead">I build self-service platforms with governance built in: golden paths, automated test generation and execution, policy as code, GitOps and secure-by-default delivery, so teams ship fast and the organization stays compliant without a ticket queue.</p>
  <p>Below are two working projects, each with a short silent, captioned demo video.</p>
  <ul class="chips">
-  <li>Internal developer platforms</li><li>Policy as code (OPA)</li><li>GitOps (Argo CD)</li><li>Kafka / Confluent</li><li>Terraform</li><li>Kubernetes</li><li>Vault</li><li>FinOps guardrails</li>
+  <li>Internal developer platforms</li><li>Automated test generation</li><li>Policy as code (OPA)</li><li>GitOps (Argo CD)</li><li>Kafka / Confluent</li><li>Terraform</li><li>Kubernetes</li><li>Vault</li><li>FinOps guardrails</li>
  </ul>
  <div class="links">
   <a href="https://www.linkedin.com/in/surath-majumdar/">LinkedIn</a>
@@ -68,7 +68,7 @@ footer{border-top:1px solid var(--rule)}footer p{color:var(--soft);font-size:15p
 <section class="band project" id="devcenter"><div class="wrap">
  <span class="tag">Project 1</span>
  <h2>DevCenter: a governed internal developer platform</h2>
- <p>A Backstage portal with one golden path done properly: a developer requests a Spring Boot service and gets an app repo, an infrastructure repo and a running HTTPS service with monitoring, with governance enforced at every stage. Built and run end to end on Kubernetes in a home lab, designed the way an enterprise platform team would run it.</p>
+ <p>A Backstage portal with one golden path done properly: a developer requests a Spring Boot service and gets an app repo, an infrastructure repo and a running HTTPS service with monitoring, with governance enforced at every stage. Every new endpoint gets a test written and run automatically, and because tests are never deleted or overwritten, they grow into a regression suite that runs on every push. Built and run end to end on Kubernetes in a home lab, designed the way an enterprise platform team would run it.</p>
  <div class="grid">
   <div>
    <video id="v-devcenter" controls preload="metadata" playsinline poster="img/devcenter-poster.jpg">
@@ -88,8 +88,8 @@ footer{border-top:1px solid var(--rule)}footer p{color:var(--soft);font-size:15p
    <h3>What the video proves</h3>
    <ul>
     <li>Request to a governed HTTPS service in <b>2 min 17 s</b> (measured)</li>
+    <li>Tests generated and run automatically for every new endpoint; a missing test blocks the push</li>
     <li>Policy checks before any repo exists, again locally, and again in CI</li>
-    <li>A forgotten test is blocked; the platform writes it</li>
     <li>No stored secrets; FinOps policy on infrastructure</li>
     <li>Manual drift reverted by GitOps; HTTPS and metrics built in</li>
    </ul>
@@ -108,7 +108,7 @@ footer{border-top:1px solid var(--rule)}footer p{color:var(--soft);font-size:15p
   <div><b>Governance in its own repo, pulled at run time</b><p>One source of rules, owned by the governance team; a policy change reaches every service on its next run.</p></div>
   <div><b>Decentralized ownership, central guardrails</b><p>Teams own their services, the platform team owns the paved road, governance owns the rules.</p></div>
   <div><b>Developer experience: fast feedback locally, enforcement in CI</b><p>A one-line change should not wait for a full CI/CD run to be tested. The same checks answer in seconds on the laptop, then run again in CI, where they cannot be skipped and every run is recorded.</p></div>
-  <div><b>Built-in test automation</b><p>The platform writes a baseline test for every new endpoint and runs the suite; it never overwrites a developer's tests, and a gate blocks any endpoint without one.</p></div>
+  <div><b>Built-in test automation</b><p>The platform writes a baseline test for every new endpoint and runs the whole suite on every push. Tests are never overwritten or deleted, so they accumulate into a regression suite; a gate blocks any endpoint without one.</p></div>
   <div><b>Observability and HTTPS built in, not bolted on</b><p>Every service is scraped by Prometheus and visible in Grafana from its first deployment, and gets a certificate automatically; developers write none of it.</p></div>
  </div>
  <p class="vnote" style="margin-top:8px">Each decision is written up as an <a href="https://github.com/surath-majumdar/platform-core/tree/main/docs/adr">architecture decision record</a>.</p>
@@ -119,7 +119,7 @@ footer{border-top:1px solid var(--rule)}footer p{color:var(--soft);font-size:15p
    <tr><td>New services take days to set up, and every team does it differently</td><td>A self-service template creates app and infra repos, registers the owning team and deploys to dev</td><td>Golden path</td></tr>
    <tr><td>Governance is a manual review that slows teams down</td><td>OPA policies run at creation, on every change and in CI; the rules live in a centrally owned repo</td><td>Policy as code</td></tr>
    <tr><td>Secrets leak into code; CI holds long-lived credentials</td><td>Gitleaks locally and in CI; CI signs in to Vault with OIDC and mints a short-lived GitHub App token</td><td>DevSecOps</td></tr>
-   <tr><td>New endpoints ship without tests</td><td><code>make gen-test</code> writes a baseline test for every untested endpoint; a gate fails locally and in CI otherwise</td><td>Shift-left</td></tr>
+   <tr><td>New endpoints ship without tests, and changes break existing ones unnoticed</td><td><code>make gen-test</code> writes a baseline test for every untested endpoint; a gate fails locally and in CI otherwise. The tests accumulate and run on every push as a regression suite</td><td>Test automation, shift-left</td></tr>
    <tr><td>Cloud cost cannot be traced to a team</td><td>A valid <code>cost-center</code> label is required; the Terraform plan is checked before apply</td><td>FinOps</td></tr>
    <tr><td>Monitoring is added late, if at all</td><td>Every service is scraped automatically; metrics appear in Grafana</td><td>Observability</td></tr>
    <tr><td>Manual changes drift from what was approved</td><td>Platform add-ons are declared in Git; Argo CD reverts drift</td><td>GitOps</td></tr>
