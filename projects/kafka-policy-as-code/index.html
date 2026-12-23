@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Policy as code for Confluent Kafka · Surath Majumdar</title>
+<meta name="description" content="Enterprise mandates for Kafka clusters, enforced automatically in CI with OPA and Conftest before anything reaches the cluster.">
+<meta property="og:title" content="Policy as code for Confluent Kafka · Surath Majumdar">
+<meta property="og:description" content="Enterprise mandates for Kafka clusters, enforced automatically in CI with OPA and Conftest before anything reaches the cluster.">
+<meta property="og:image" content="https://surath-majumdar.github.io/projects/kafka-policy-as-code/poster.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body class="page">
+
+<nav class="topbar" aria-label="Site"><div class="wrap"><a href="../../index.html">← All projects</a><a href="../../index.html">Surath Majumdar · Senior Platform Engineer</a></div></nav>
+<div class="band" style="padding-block:0"><div class="wrap"><nav class="onpage" aria-label="On this page"><span>On this page:</span><a href="#video">Video</a><a href="#gate">How the gate works</a><a href="#mandates">What is enforced</a></nav></div></div>
+
+<section class="band project" id="kafka-pac"><div class="wrap">
+ <span class="tag">Project 2</span>
+ <h2>Policy as code for Confluent Kafka</h2>
+ <p>Enterprise mandates for Kafka clusters, enforced automatically in CI before anything reaches the cluster. A team submits a Confluent for Kubernetes manifest; unit-tested OPA policies evaluate it on every pull request and block anything non-compliant, with every run recorded.</p>
+ <div class="grid" id="video">
+  <div>
+   <video controls preload="metadata" playsinline poster="poster.jpg">
+    <source src="demo.mp4" type="video/mp4">
+   </video>
+   <div class="vnote">1 min 42 s · silent, captioned</div>
+  </div>
+  <div class="side">
+   <h3>What the video shows</h3>
+   <ul>
+    <li><b>Blocked:</b> a Kafka cluster with 2 replicas and unencrypted storage fails seven mandates</li>
+    <li><b>Fixed step by step:</b> the developer corrects two, and the other five stay blocked</li>
+    <li><b>Change control:</b> a 15-partition topic passes only with an approved change request (ServiceNow simulated)</li>
+    <li><b>Proven in CI:</b> a real GitHub Actions run passes good manifests and denies every rogue one</li>
+   </ul>
+   <h3>Built with</h3>
+   <p>OPA / Rego · Conftest · Kubeconform · GitHub Actions · Confluent for Kubernetes</p>
+   <div class="links"><a href="https://github.com/surath-majumdar/kafka-policy-as-code">Code on GitHub</a></div>
+  </div>
+ </div>
+
+ <h3 id="gate" class="dech">How the gate works</h3>
+ <p>Every pull request goes through the same steps. If any step fails, the build is red.</p>
+ <ol class="flow">
+  <li><b>Pull request</b>A Kafka cluster or topic manifest changes</li>
+  <li><b>Schema check</b>Kubeconform: every field must exist in the Confluent API</li>
+  <li><b>Policy unit tests</b>Conftest: the rules themselves are tested first</li>
+  <li><b>Good manifests</b>Must pass every mandate</li>
+  <li class="deny"><b>Rogue manifests</b>Must be denied, one by one</li>
+  <li class="go"><b>Green build</b>Ready to merge</li>
+ </ol>
+ <p style="margin-top:16px">A green build proves both directions: good manifests pass <b>and</b> bad ones are blocked. If a rule silently stops working, the build turns red.</p>
+
+ <h3 id="mandates" class="dech">What is enforced</h3>
+ <div class="tscroll"><table class="concepts"><thead><tr><th>Mandate</th><th>Applies to</th><th>Rule</th></tr></thead><tbody>
+  <tr><td>High availability</td><td>Kafka, KRaft</td><td>At least 3 replicas</td></tr>
+  <tr><td>Encrypted storage</td><td>Kafka, KRaft</td><td><code>gp3-encrypted</code> storage class</td></tr>
+  <tr><td>AWS identity (IRSA)</td><td>Kafka, KRaft, ServiceAccount</td><td>Dedicated ServiceAccount with a valid IAM role ARN</td></tr>
+  <tr><td>Node separation</td><td>Kafka, KRaft</td><td>Hard pod anti-affinity: one replica per node</td></tr>
+  <tr><td>Multi-AZ spread</td><td>Kafka, KRaft</td><td>Hard topology spread across zones</td></tr>
+  <tr><td>Rack awareness</td><td>Kafka</td><td><code>rackAssignment</code> uses the zone label</td></tr>
+  <tr><td>Region restriction</td><td>Kafka, KRaft</td><td>Hard node affinity to <code>us-west-2</code></td></tr>
+  <tr><td>Topic partitions</td><td>KafkaTopic</td><td>Exactly 6, or the exact number approved in a change request</td></tr>
+ </tbody></table></div>
+ <p style="margin-top:16px">Known gaps are listed openly in the <a href="https://github.com/surath-majumdar/kafka-policy-as-code#known-gaps">README</a>.</p>
+</div></section>
+
+<nav class="pager" aria-label="Projects"><div class="wrap"><a href="../devcenter/index.html">← DevCenter</a><a href="../agentic-ai-policy-as-code/index.html">Next: Agentic AI policy as code →</a></div></nav>
+
+<footer class="band"><div class="wrap">
+ <p>Surath Majumdar · Senior Platform Engineer · <a href="https://www.linkedin.com/in/surath-majumdar/">LinkedIn</a> · <a href="https://github.com/surath-majumdar">GitHub</a></p>
+</div></footer>
+
+<script>
+document.querySelectorAll('.chap').forEach(list => {
+  const v = document.getElementById(list.dataset.video);
+  list.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    v.currentTime = Number(b.dataset.t); v.play();
+  });
+});
+</script>
+</body>
+</html>

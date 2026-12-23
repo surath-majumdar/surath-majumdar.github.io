@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DevCenter: a governed internal developer platform · Surath Majumdar</title>
+<meta name="description" content="A governed internal developer platform built on Backstage: from request to a running HTTPS service in minutes, with policy, tests and secrets handled by the platform.">
+<meta property="og:title" content="DevCenter: a governed internal developer platform · Surath Majumdar">
+<meta property="og:description" content="A governed internal developer platform built on Backstage: from request to a running HTTPS service in minutes, with policy, tests and secrets handled by the platform.">
+<meta property="og:image" content="https://surath-majumdar.github.io/projects/devcenter/poster.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body class="page">
+
+<nav class="topbar" aria-label="Site"><div class="wrap"><a href="../../index.html">← All projects</a><a href="../../index.html">Surath Majumdar · Senior Platform Engineer</a></div></nav>
+<div class="band" style="padding-block:0"><div class="wrap"><nav class="onpage" aria-label="On this page"><span>On this page:</span><a href="#video">Video</a><a href="#problems">Problems solved</a><a href="#why">Design decisions</a></nav></div></div>
+
+<section class="band project" id="devcenter"><div class="wrap">
+ <span class="tag">Project 1</span>
+ <h2>DevCenter: a governed internal developer platform</h2>
+ <p class="lead">Self-service with governance built in: a developer goes from request to a working, governed service in minutes, without a ticket queue.</p>
+ <p>A developer portal built on Backstage, with one golden path done properly: a developer requests a Spring Boot service and gets an app repo, an infrastructure repo and a running HTTPS service with monitoring, with governance enforced at every stage. Every new endpoint gets a test written and run automatically, and because tests are never deleted or overwritten, they grow into a regression suite that runs on every push. Built and run end to end on Kubernetes in a home lab, designed the way an enterprise platform team would run it.</p>
+ <div class="grid" id="video">
+  <div>
+   <video id="v-devcenter" controls preload="metadata" playsinline poster="poster.jpg">
+    <source src="demo.mp4" type="video/mp4">
+   </video>
+   <div class="vnote">3 min 41 s · silent, captioned · jump to a chapter:</div>
+   <ul class="chap" data-video="v-devcenter">
+    <li><button data-t="0">Intro</button></li>
+    <li><button data-t="15">1 · Self-service with guardrails</button></li>
+    <li><button data-t="50">2 · Shift-left governance</button></li>
+    <li><button data-t="109">3 · Secure, audited delivery</button></li>
+    <li><button data-t="154">4 · From ClickOps to GitOps</button></li>
+    <li><button data-t="204">5 · Ownership</button></li>
+   </ul>
+  </div>
+  <div class="side">
+   <h3>What the video proves</h3>
+   <ul>
+    <li>Request to a governed HTTPS service in <b>2 min 17 s</b> (measured)</li>
+    <li>Tests generated and run automatically for every new endpoint; a missing test blocks the push</li>
+    <li>Policy checks before any repo exists, again locally, and again in CI</li>
+    <li>No stored secrets; FinOps policy on infrastructure</li>
+    <li>Manual drift reverted by GitOps; HTTPS and metrics built in</li>
+   </ul>
+   <h3>Built with</h3>
+   <p>Backstage · Spring Boot · GitHub Actions · OPA / Conftest · Gitleaks · Trivy · Vault · Terraform · Argo CD · Traefik · cert-manager · Prometheus · Grafana · Kubernetes</p>
+   <div class="links">
+    <a href="https://github.com/surath-majumdar/platform-core">Code on GitHub</a>
+    <a class="alt" href="https://github.com/surath-majumdar/platform-core/tree/main/docs/adr">Design decisions</a>
+   </div>
+  </div>
+ </div>
+
+ <h3 id="problems" class="dech">What problems platform engineering solves, and how</h3>
+  <div class="tscroll"><table class="probs"><thead><tr><th>Problem</th><th>How DevCenter solves it</th><th>Concept</th></tr></thead><tbody>
+   <tr><td>New services take days to set up, and every team does it differently</td><td>One form scaffolds an app repo, an infrastructure repo, a catalog entry and an Argo CD registration, with build, tests, scans, policies, HTTPS, metrics and ownership already wired in</td><td>Self-service, scaffolding, golden path</td></tr>
+   <tr><td>Developers wait on a CI/CD run to test even a one-line change</td><td>Inner loop on the developer's machine: plain HTTP, hot reload, checks in seconds. Outer loop in CI/CD: the same checks enforced, recorded and deployed</td><td>Inner loop / outer loop, developer experience (DevEx)</td></tr>
+   <tr><td>Problems are found late, in CI or after deployment</td><td>Caught before the push, on the developer's machine: governance checks, secret and password scanning (Gitleaks), container scanning (Trivy), endpoint test coverage and the regression suite. CI repeats them where they cannot be skipped</td><td>Shift-left</td></tr>
+   <tr><td>New endpoints ship without tests, and changes break existing ones unnoticed</td><td><code>make gen-test</code> writes a baseline test for every untested endpoint and the suite runs on every push; tests are never overwritten or deleted, so they grow into a regression suite. A gate fails locally and in CI otherwise</td><td>Automated tests &amp; regression (built-in test coverage)</td></tr>
+   <tr><td>Governance is a manual review that slows teams down</td><td>OPA policies run at creation, on every change and in CI; the rules live in a centrally owned repo</td><td>Policy as code</td></tr>
+   <tr><td>Secrets leak into code; developers handle credentials; CI holds long-lived ones</td><td>Gitleaks locally and in CI. Developers never handle a secret or write code to fetch one. CI signs in to Vault with OIDC and gets a short-lived token that is never stored or exported; runtime credentials are synced from Vault</td><td>DevSecOps, zero-touch secrets (zero-copy in CI)</td></tr>
+   <tr><td>Cloud cost cannot be traced to a team</td><td>A valid <code>cost-center</code> label is required; the Terraform plan is checked before apply</td><td>FinOps</td></tr>
+   <tr><td>Monitoring is added late, if at all</td><td>Every service is scraped automatically; metrics appear in Grafana</td><td>Observability</td></tr>
+   <tr><td>Manual changes drift from what was approved</td><td>Platform add-ons are declared in Git; Argo CD reverts drift</td><td>GitOps, from ClickOps to GitOps</td></tr>
+   <tr><td>Ownership disputes slow everything down</td><td>One owner per repo and folder (CODEOWNERS) and owning teams in the catalog</td><td>Decentralized ownership</td></tr>
+  </tbody></table></div>
+  <div class="life">
+   <div><h3>Day 0 · create</h3><ul><li>OPA/Conftest before any repo exists</li><li>FinOps policy on the first infrastructure apply</li><li>Owning team recorded in the catalog</li></ul></div>
+   <div class="ci"><h3>Day 1 · change</h3><ul><li>Local: Gitleaks, Trivy, endpoint-test gate, tests</li><li>CI: Vault OIDC, central OPA policies, gates, tests, audit trail</li><li>Infra CI: plan, FinOps policy, apply</li></ul></div>
+   <div><h3>Day 2 · run</h3><ul><li>Argo CD self-healing for platform add-ons</li><li>Certificates issued and renewed automatically</li><li>Per-service metrics in Grafana</li></ul></div>
+  </div>
+  <p style="margin-top:16px">Known gaps and their enterprise targets are listed openly in <a href="https://github.com/surath-majumdar/platform-core/blob/main/idp/KNOWN_GAPS.md">KNOWN_GAPS.md</a>.</p>
+
+ <h3 id="why" class="dech">Why it is built this way</h3>
+ <div class="dec">
+  <div><b>One golden path before many</b><p>Prove the pattern end to end before copying it; demand for new templates is what justifies growing the platform team.</p></div>
+  <div><b>Governance in its own repo, pulled at run time</b><p>One source of rules, owned by the governance team; a policy change reaches every service on its next run.</p></div>
+  <div><b>Decentralized ownership, central guardrails</b><p>Teams own their services, the platform team owns the paved road, governance owns the rules.</p></div>
+  <div><b>Developer experience: fast feedback locally, enforcement in CI</b><p>A one-line change should not wait for a full CI/CD run to be tested. The same checks answer in seconds on the laptop, then run again in CI, where they cannot be skipped and every run is recorded.</p></div>
+  <div><b>Built-in test automation</b><p>The platform writes a baseline test for every new endpoint and runs the whole suite on every push. Tests are never overwritten or deleted, so they accumulate into a regression suite; a gate blocks any endpoint without one.</p></div>
+  <div><b>Observability and HTTPS built in, not bolted on</b><p>Every service is scraped by Prometheus and visible in Grafana from its first deployment, and gets a certificate automatically; developers write none of it.</p></div>
+ </div>
+ <p class="vnote" style="margin-top:8px">Each decision is written up as an <a href="https://github.com/surath-majumdar/platform-core/tree/main/docs/adr">architecture decision record</a>.</p>
+
+
+ <details>
+  <summary>What each stakeholder gets</summary>
+ <div class="tscroll"><table class="concepts"><thead><tr><th>Stakeholder</th><th>What they get</th></tr></thead><tbody>
+  <tr><td>Developers</td><td>Self-service in minutes, fast local feedback, tests written and run for them</td></tr>
+  <tr><td>Platform team</td><td>One golden path, GitOps, clear ownership boundaries</td></tr>
+  <tr><td>Security</td><td>No stored secrets, secret and container scans before the push, HTTPS by default</td></tr>
+  <tr><td>Governance and audit</td><td>Policy as code at every stage, every pipeline run recorded</td></tr>
+  <tr><td>Finance</td><td>A cost center required on every service and its infrastructure</td></tr>
+  <tr><td>Operations</td><td>Monitoring from the first deployment, self-healing platform add-ons</td></tr>
+  <tr><td>Leadership</td><td>Faster delivery with control built in, measured from request to running service</td></tr>
+ </tbody></table></div>
+ </details>
+</div></section>
+
+<nav class="pager" aria-label="Projects"><div class="wrap"><a href="../../index.html">← All projects</a><a href="../kafka-policy-as-code/index.html">Next: Policy as code for Kafka →</a></div></nav>
+
+<footer class="band"><div class="wrap">
+ <p>Surath Majumdar · Senior Platform Engineer · <a href="https://www.linkedin.com/in/surath-majumdar/">LinkedIn</a> · <a href="https://github.com/surath-majumdar">GitHub</a></p>
+</div></footer>
+
+<script>
+document.querySelectorAll('.chap').forEach(list => {
+  const v = document.getElementById(list.dataset.video);
+  list.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    v.currentTime = Number(b.dataset.t); v.play();
+  });
+});
+</script>
+</body>
+</html>

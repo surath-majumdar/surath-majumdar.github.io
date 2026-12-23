@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agentic AI that writes governance policies · Surath Majumdar</title>
+<meta name="description" content="Three local AI agents turn a written mandate into a tested OPA policy. OPA decides, a person approves, and no data leaves the laptop.">
+<meta property="og:title" content="Agentic AI that writes governance policies · Surath Majumdar">
+<meta property="og:description" content="Three local AI agents turn a written mandate into a tested OPA policy. OPA decides, a person approves, and no data leaves the laptop.">
+<meta property="og:image" content="https://surath-majumdar.github.io/projects/agentic-ai-policy-as-code/poster.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body class="page">
+
+<nav class="topbar" aria-label="Site"><div class="wrap"><a href="../../index.html">← All projects</a><a href="../../index.html">Surath Majumdar · Senior Platform Engineer</a></div></nav>
+<div class="band" style="padding-block:0"><div class="wrap"><nav class="onpage" aria-label="On this page"><span>On this page:</span><a href="#video">Video</a><a href="#how">How the swarm works</a><a href="#trust">What keeps the AI in check</a><a href="#policies">Policies it has written</a><a href="#why">Design decisions</a><a href="#gaps">Known gaps</a></nav></div></div>
+
+<section class="band project" id="agentic-ai-pac"><div class="wrap">
+ <span class="tag">Project 3</span>
+ <h2>Agentic AI that writes governance policies</h2>
+ <p class="lead">Three AI agents turn a written mandate into a tested OPA policy. They can’t approve their own work, and the model runs entirely on a laptop.</p>
+ <p>In <a href="../kafka-policy-as-code/index.html">Project 2</a>, people write the policies and CI enforces them. This project automates the writing. An Architect agent turns the mandate into exact rules. From those rules, a QA agent writes tests and a Developer agent writes the policy, and QA never sees that policy. Plain Python code then runs OPA, which decides whether it passes. If the agents can’t prove a policy, nothing is released and a person takes over.</p>
+ <div class="grid" id="video">
+  <div>
+   <video id="v-agentic" controls preload="metadata" playsinline poster="poster.jpg">
+    <source src="demo.mp4" type="video/mp4">
+   </video>
+   <div class="vnote">3 min 59 s · silent, captioned · jump to a chapter:</div>
+   <ul class="chap" data-video="v-agentic">
+    <li><button data-t="0">Intro</button></li>
+    <li><button data-t="6">1 · Mandate</button></li>
+    <li><button data-t="20">2 · Local only</button></li>
+    <li><button data-t="35">3 · Agents at work</button></li>
+    <li><button data-t="81">4 · Approval</button></li>
+    <li><button data-t="107">5 · Cost center from day one</button></li>
+    <li><button data-t="159">6 · CI</button></li>
+    <li><button data-t="170">7 · Safe stop</button></li>
+    <li><button data-t="185">8 · Human fix</button></li>
+    <li><button data-t="201">9 · Success</button></li>
+   </ul>
+  </div>
+  <div class="side">
+   <h3>What the video shows</h3>
+   <ul>
+    <li><b>Teamwork with real corrections:</b> the Architect corrects its rules twice, and QA withdraws four of its own wrong tests</li>
+    <li><b>Proof before approval:</b> 34 tests pass and all 20 planted bugs are caught, in 8 rounds and 108 seconds</li>
+    <li><b>Cost center from day one:</b> a Deployment without one is blocked</li>
+    <li><b>A safe stop:</b> a policy that isn’t proven can’t be approved, even by a person</li>
+   </ul>
+   <h3>Built with</h3>
+   <p>LangGraph · Ollama · Qwen3-Coder 30B (open-weight model) · Python · OPA / Rego · Conftest · GitHub Actions</p>
+   <div class="links"><a href="https://github.com/surath-majumdar/agentic-ai-policy-as-code">Code on GitHub</a></div>
+  </div>
+ </div>
+
+ <h3 id="how" class="dech">How the swarm works</h3>
+ <p>Three steps are AI agents. The step that decides is not.</p>
+ <ol class="flow">
+  <li><span class="kind">Person</span><b>Mandate</b>The rule in plain English, with examples that must pass or be blocked</li>
+  <li class="ai"><span class="kind">AI agent</span><b>Architect</b>Turns the mandate into exact rules</li>
+  <li class="ai"><span class="kind">AI agent</span><b>QA</b>Writes tests from the rules, without seeing a policy</li>
+  <li class="ai"><span class="kind">AI agent</span><b>Developer</b>Writes the policy in Rego</li>
+  <li><span class="kind">Python code</span><b>OPA gate</b>Runs the tests and plants bugs. It decides, no AI</li>
+  <li><span class="kind">Person</span><b>Approval</b>A named reviewer and a change request</li>
+ </ol>
+ <p style="margin-top:16px">Failed work goes back to the agent that can fix it: a policy that doesn’t compile goes to the Developer, a disputed test to QA, and rules that keep failing to the Architect. After 10 rounds without proof, the swarm stops.</p>
+
+ <h3 id="trust" class="dech">What keeps the AI in check</h3>
+ <div class="tscroll"><table class="probs"><thead><tr><th>Concern</th><th>How it is handled</th><th>Concept</th></tr></thead><tbody>
+  <tr><td>Company rules could leak to an outside AI service</td><td>The model runs on the laptop. The swarm refuses to start while Ollama’s cloud features are on, and its own process can’t connect to any other machine</td><td>Data security</td></tr>
+  <tr><td>AI can sound right and still be wrong</td><td>OPA runs every test. No model decides whether a policy passes</td><td>Deterministic gate</td></tr>
+  <tr><td>An agent could write easy tests for its own policy</td><td>QA never sees the policy, and no agent can change the mandate owner’s tests</td><td>Separation of duties</td></tr>
+  <tr><td>Tests can pass without checking anything</td><td>The program plants small bugs in the policy. The tests must catch at least 80% of them</td><td>Mutation testing</td></tr>
+  <tr><td>AI could approve its own work</td><td>Only a person can promote a policy, with a name and a change request. The files are checked for changes since the run</td><td>Human in the loop, change control</td></tr>
+  <tr><td>Cost ownership is often added years later</td><td>A cost center is one of the first mandates, so every Deployment carries one from the start</td><td>FinOps, showback and chargeback</td></tr>
+ </tbody></table></div>
+
+ <h3 id="policies" class="dech">Policies it has written</h3>
+ <div class="tscroll"><table class="concepts"><thead><tr><th>Mandate</th><th>Rule</th><th>Result of the approved run</th></tr></thead><tbody>
+  <tr><td>Topic partitions</td><td>Exactly 6, unless there is an approved change request</td><td>34 tests passed, 20 of 20 planted bugs caught</td></tr>
+  <tr><td>Topic durability</td><td>At least 3 replicas and a safe <code>min.insync.replicas</code></td><td>18 tests passed, 16 of 16 planted bugs caught</td></tr>
+  <tr><td>Cost center</td><td>Every Deployment has a valid <code>cost-center</code> label</td><td>16 tests passed, 7 of 8 planted bugs caught</td></tr>
+ </tbody></table></div>
+ <p style="margin-top:16px">All three were reviewed and approved by a person. On every pull request and every push to main, CI checks that each one passes a good example and blocks a bad one.</p>
+
+ <h3 id="why" class="dech">Why it is built this way</h3>
+ <div class="dec">
+  <div><b>Agents propose, code decides</b><p>AI is good at drafting and poor at judging its own work, so the verdict comes from OPA.</p></div>
+  <div><b>A local model first</b><p>Data security is the main reason enterprises hold back on agentic AI. Here it is a start condition, not a promise.</p></div>
+  <div><b>Three small roles, not one big prompt</b><p>Each agent gets one job and only the material it needs, so a failure points to who has to fix it.</p></div>
+  <div><b>A fixed workflow, not a free conversation</b><p>LangGraph sets the order and the ways back, so every run can be followed step by step.</p></div>
+  <div><b>Evidence for every run</b><p>Prompts, answers, test results and file fingerprints are saved, so a reviewer or auditor can see how a policy came about.</p></div>
+  <div><b>Fix the cause, not the policy</b><p>When the swarm stops, a person corrects the mandate or the program and runs it again. Nobody patches the policy by hand.</p></div>
+ </div>
+
+ <h3 id="gaps" class="dech">Known gaps</h3>
+ <ul>
+  <li>This is a proof of concept. After improving the feedback to the agents, 16 of 20 runs ended with a policy ready for review, and 4 stopped for a person.</li>
+  <li>Passing the gate is not proof of correctness. A separate review found three gaps, and each one became an automatic test.</li>
+  <li>The approved partitions policy still accepts a partition count written as text when there is an approved ticket.</li>
+  <li>The change request is simulated: only the format of its number is checked.</li>
+ </ul>
+ <p>The full list is in the <a href="https://github.com/surath-majumdar/agentic-ai-policy-as-code#status-and-limits">README</a>.</p>
+</div></section>
+
+<nav class="pager" aria-label="Projects"><div class="wrap"><a href="../kafka-policy-as-code/index.html">← Policy as code for Kafka</a><a href="../../index.html">All projects →</a></div></nav>
+
+<footer class="band"><div class="wrap">
+ <p>Surath Majumdar · Senior Platform Engineer · <a href="https://www.linkedin.com/in/surath-majumdar/">LinkedIn</a> · <a href="https://github.com/surath-majumdar">GitHub</a></p>
+</div></footer>
+
+<script>
+document.querySelectorAll('.chap').forEach(list => {
+  const v = document.getElementById(list.dataset.video);
+  list.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    v.currentTime = Number(b.dataset.t); v.play();
+  });
+});
+</script>
+</body>
+</html>
