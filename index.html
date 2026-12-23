@@ -4,217 +4,73 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Surath Majumdar · Senior Platform Engineer · Portfolio</title>
-<meta name="description" content="Platform engineering portfolio of Surath Majumdar: a governed internal developer platform (Backstage, OPA, GitOps, Vault) and policy as code for Confluent Kafka, each with a captioned demo video.">
-<meta property="og:title" content="Surath Majumdar · Senior Platform Engineer">
-<meta property="og:description" content="Governed internal developer platform and policy as code for Kafka, with demo videos.">
-<meta property="og:image" content="img/devcenter-poster.jpg">
+<meta name="description" content="Platform engineering portfolio of Surath Majumdar: a governed internal developer platform, policy as code for Confluent Kafka, and local AI agents that write governance policies, each with a captioned demo video.">
+<meta property="og:title" content="Surath Majumdar · Senior Platform Engineer · Portfolio">
+<meta property="og:description" content="Platform engineering portfolio of Surath Majumdar: a governed internal developer platform, policy as code for Confluent Kafka, and local AI agents that write governance policies, each with a captioned demo video.">
+<meta property="og:image" content="https://surath-majumdar.github.io/projects/devcenter/poster.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light dark;--bg:light-dark(#e8f0f8,#0f1b2d);--panel:light-dark(#f7fafd,#16263d);--ink:light-dark(#14202e,#e8eef6);--soft:light-dark(#4f5d6e,#9fb0c4);--rule:light-dark(#c8d6e6,#2a3d57);--teal:light-dark(#0b6e7a,#4fb8c1);--claret:light-dark(#b45309,#f5a524)}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif}
-html,body{max-width:100%}img,video{max-width:100%;height:auto}h1,h2,h3,p,li,td,th,a,button{overflow-wrap:break-word}.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
-.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
-.wrap{max-width:1180px;margin:0 auto}
-h1,h2{font-weight:800;line-height:1.08;margin:0 0 14px}h1{font-size:clamp(34px,5vw,56px)}h2{font-size:clamp(26px,3vw,36px)}
-h3{font-size:18px;margin:0 0 6px}p{margin:0 0 12px;max-width:72ch}a{color:var(--teal)}code{font-size:.92em;overflow-wrap:anywhere}
-.who{color:var(--soft);font-size:15px;margin-bottom:10px;font-weight:600;letter-spacing:.02em}
-.lead{font-size:clamp(17px,1.6vw,20px);font-weight:600;border-left:4px solid var(--claret);padding-left:16px;margin:18px 0}
-.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:6px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600}
-.links a.alt{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
-.chips li{border:1.5px solid var(--teal);color:var(--ink);border-radius:999px;padding:3px 12px;font-size:14px;font-weight:600}
-nav.toc{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:26px;font-weight:600}
-.project{border-top:1px solid var(--rule)}
-.tag{display:inline-block;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--claret);margin-bottom:8px}
-.grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,3vw,44px);align-items:start;margin-top:18px}
-@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
-video{width:100%;border-radius:10px;background:#0f1b2d;display:block}
-.vnote{font-size:13px;color:var(--soft);margin-top:6px}
-.chap{list-style:none;padding:0;margin:10px 0 0;display:flex;flex-wrap:wrap;gap:6px}
-.chap button{font:inherit;font-size:13px;font-weight:600;background:var(--panel);color:var(--ink);border:1px solid var(--rule);border-radius:6px;padding:5px 10px;cursor:pointer}
-.chap button:hover,.chap button:focus-visible{border-color:var(--teal)}
-.side{background:var(--panel);border-radius:10px;padding:clamp(16px,2vw,24px)}
-.side ul{margin:6px 0 14px;padding-left:18px}.side li{margin-bottom:6px}
-table{border-collapse:collapse;width:100%;margin-top:10px}th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--rule)}th{font-size:14px;color:var(--soft);font-weight:600}
-@media(max-width:640px){thead{display:none}tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}td{border:0;padding:2px 0}td:first-child{font-weight:700}}
-.life{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.5vw,32px);margin-top:14px}.life div{border-top:4px solid var(--teal);padding-top:10px}.life div.ci{border-color:var(--claret)}.life ul{margin:6px 0 0;padding-left:18px}.life li{margin-bottom:5px}
-@media(max-width:760px){.life{grid-template-columns:minmax(0,1fr)}}
-.probs td:last-child{font-weight:700}.concepts td:first-child{font-weight:700;width:26%}.dech{margin-top:34px;font-size:22px}.dec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:12px}.dec div{background:var(--panel);border-radius:10px;padding:14px 16px;border-top:3px solid var(--claret)}.dec p{margin:6px 0 0;font-size:15px}@media(max-width:900px){.dec{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.dec{grid-template-columns:minmax(0,1fr)}}
-.flow{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:26px}.flow li{position:relative;background:var(--panel);border-radius:10px;border-top:3px solid var(--teal);padding:12px 14px;font-size:14px;line-height:1.4}.flow b{display:block;font-size:15px;margin-bottom:3px}.flow li:not(:last-child)::after{content:"\2192";position:absolute;right:-26px;width:26px;text-align:center;top:50%;transform:translateY(-50%);color:var(--soft);font-size:20px;font-weight:700}.flow .deny{border-color:var(--claret)}.flow .go{background:var(--teal);color:var(--bg)}
-@media(max-width:900px){.flow{grid-template-columns:minmax(0,1fr)}.flow li:not(:last-child)::after{content:"\2193";right:auto;left:50%;top:100%;transform:translateX(-50%);height:26px;line-height:26px}}
-@media(max-width:640px){.concepts td:first-child{width:auto}}
-details{margin-top:22px;border-top:1px solid var(--rule);padding-top:14px}summary{cursor:pointer;font-weight:800;font-size:18px}
-footer{border-top:1px solid var(--rule)}footer p{color:var(--soft);font-size:15px}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
-</style>
+<link rel="stylesheet" href="assets/style.css">
 </head>
-<body>
+<body class="home">
 
 <header class="band"><div class="wrap">
  <div class="who">Surath Majumdar · Senior Platform Engineer</div>
  <h1>Engineering the path to production</h1>
  <p class="lead">Designed with an architect's foresight, built with a developer's empathy, backed by engineering depth in data, cloud and distributed systems.</p>
- <p>Below are two working projects, each with a short silent, captioned demo video.</p>
+ <p>Each project below is working code with a short silent, captioned demo video.</p>
  <ul class="chips">
-  <li>Internal developer platform</li><li>Golden paths</li><li>Shift-left</li><li>Automated testing</li><li>Policy as code (OPA)</li><li>GitOps (Argo CD)</li><li>Kubernetes</li><li>Terraform</li><li>Vault</li><li>FinOps guardrails</li><li>Kafka / Confluent</li>
+  <li>Internal developer platform</li><li>Golden paths</li><li>Shift-left</li><li>Automated testing</li><li>Policy as code (OPA)</li><li>GitOps (Argo CD)</li><li>Kubernetes</li><li>Terraform</li><li>Vault</li><li>FinOps guardrails</li><li>Kafka / Confluent</li><li>Agentic AI (local model)</li>
  </ul>
  <div class="links">
   <a href="https://www.linkedin.com/in/surath-majumdar/">LinkedIn</a>
   <a class="alt" href="https://github.com/surath-majumdar">GitHub</a>
  </div>
- <nav class="toc" aria-label="Projects"><a href="#devcenter">1. DevCenter internal developer platform</a><a href="#kafka-pac">2. Policy as code for Confluent Kafka</a></nav>
 </div></header>
 
-<section class="band project" id="devcenter"><div class="wrap">
- <span class="tag">Project 1</span>
- <h2>DevCenter: a governed internal developer platform</h2>
- <p class="lead">Self-service with governance built in: a developer goes from request to a working, governed service in minutes, without a ticket queue.</p>
- <p>A developer portal built on Backstage, with one golden path done properly: a developer requests a Spring Boot service and gets an app repo, an infrastructure repo and a running HTTPS service with monitoring, with governance enforced at every stage. Every new endpoint gets a test written and run automatically, and because tests are never deleted or overwritten, they grow into a regression suite that runs on every push. Built and run end to end on Kubernetes in a home lab, designed the way an enterprise platform team would run it.</p>
- <div class="grid">
-  <div>
-   <video id="v-devcenter" controls preload="metadata" playsinline poster="img/devcenter-poster.jpg">
-    <source src="videos/devcenter-idp-demo.mp4" type="video/mp4">
-   </video>
-   <div class="vnote">3 min 41 s · silent, captioned · jump to a chapter:</div>
-   <ul class="chap" data-video="v-devcenter">
-    <li><button data-t="0">Intro</button></li>
-    <li><button data-t="15">1 · Self-service with guardrails</button></li>
-    <li><button data-t="50">2 · Shift-left governance</button></li>
-    <li><button data-t="109">3 · Secure, audited delivery</button></li>
-    <li><button data-t="154">4 · From ClickOps to GitOps</button></li>
-    <li><button data-t="204">5 · Ownership</button></li>
-   </ul>
+<main class="band cards"><div class="wrap">
+ <h2>Projects</h2>
+ <p>The story so far: build the platform, enforce its rules as code, then let AI agents write those rules.</p>
+ <!-- card: devcenter -->
+ <article class="card" id="devcenter">
+  <a class="pic" href="projects/devcenter/index.html" tabindex="-1"><img src="projects/devcenter/card.jpg" width="1280" height="720" alt="DevCenter form that rejects an invalid cost center"></a>
+  <div class="txt">
+   <span class="tag">Project 1</span>
+   <h3><a href="projects/devcenter/index.html">DevCenter: a governed internal developer platform</a></h3>
+   <p>A developer goes from request to a working, governed service in minutes, without a ticket queue.</p>
+   <ul><li>Request to a governed HTTPS service in <b>2 min 17 s</b> (measured)</li><li>A test for every new endpoint, written and run automatically</li><li>No stored secrets, and a cost center on every service</li></ul>
+   <div class="links"><a href="projects/devcenter/index.html">Video and details</a><a class="alt" href="https://github.com/surath-majumdar/platform-core">Code on GitHub</a></div>
+   <div class="vnote">3 min 41 s · silent, captioned</div>
   </div>
-  <div class="side">
-   <h3>What the video proves</h3>
-   <ul>
-    <li>Request to a governed HTTPS service in <b>2 min 17 s</b> (measured)</li>
-    <li>Tests generated and run automatically for every new endpoint; a missing test blocks the push</li>
-    <li>Policy checks before any repo exists, again locally, and again in CI</li>
-    <li>No stored secrets; FinOps policy on infrastructure</li>
-    <li>Manual drift reverted by GitOps; HTTPS and metrics built in</li>
-   </ul>
-   <h3>Built with</h3>
-   <p>Backstage · Spring Boot · GitHub Actions · OPA / Conftest · Gitleaks · Trivy · Vault · Terraform · Argo CD · Traefik · cert-manager · Prometheus · Grafana · Kubernetes</p>
-   <div class="links">
-    <a href="https://github.com/surath-majumdar/platform-core">Code on GitHub</a>
-    <a class="alt" href="https://github.com/surath-majumdar/platform-core/tree/main/docs/adr">Design decisions</a>
-   </div>
-  </div>
- </div>
-
- <h3 class="dech">What problems platform engineering solves, and how</h3>
-  <div class="tscroll"><table class="probs"><thead><tr><th>Problem</th><th>How DevCenter solves it</th><th>Concept</th></tr></thead><tbody>
-   <tr><td>New services take days to set up, and every team does it differently</td><td>One form scaffolds an app repo, an infrastructure repo, a catalog entry and an Argo CD registration, with build, tests, scans, policies, HTTPS, metrics and ownership already wired in</td><td>Self-service, scaffolding, golden path</td></tr>
-   <tr><td>Developers wait on a CI/CD run to test even a one-line change</td><td>Inner loop on the developer's machine: plain HTTP, hot reload, checks in seconds. Outer loop in CI/CD: the same checks enforced, recorded and deployed</td><td>Inner loop / outer loop, developer experience (DevEx)</td></tr>
-   <tr><td>Problems are found late, in CI or after deployment</td><td>Caught before the push, on the developer's machine: governance checks, secret and password scanning (Gitleaks), container scanning (Trivy), endpoint test coverage and the regression suite. CI repeats them where they cannot be skipped</td><td>Shift-left</td></tr>
-   <tr><td>New endpoints ship without tests, and changes break existing ones unnoticed</td><td><code>make gen-test</code> writes a baseline test for every untested endpoint and the suite runs on every push; tests are never overwritten or deleted, so they grow into a regression suite. A gate fails locally and in CI otherwise</td><td>Automated tests &amp; regression (built-in test coverage)</td></tr>
-   <tr><td>Governance is a manual review that slows teams down</td><td>OPA policies run at creation, on every change and in CI; the rules live in a centrally owned repo</td><td>Policy as code</td></tr>
-   <tr><td>Secrets leak into code; developers handle credentials; CI holds long-lived ones</td><td>Gitleaks locally and in CI. Developers never handle a secret or write code to fetch one. CI signs in to Vault with OIDC and gets a short-lived token that is never stored or exported; runtime credentials are synced from Vault</td><td>DevSecOps, zero-touch secrets (zero-copy in CI)</td></tr>
-   <tr><td>Cloud cost cannot be traced to a team</td><td>A valid <code>cost-center</code> label is required; the Terraform plan is checked before apply</td><td>FinOps</td></tr>
-   <tr><td>Monitoring is added late, if at all</td><td>Every service is scraped automatically; metrics appear in Grafana</td><td>Observability</td></tr>
-   <tr><td>Manual changes drift from what was approved</td><td>Platform add-ons are declared in Git; Argo CD reverts drift</td><td>GitOps, from ClickOps to GitOps</td></tr>
-   <tr><td>Ownership disputes slow everything down</td><td>One owner per repo and folder (CODEOWNERS) and owning teams in the catalog</td><td>Decentralized ownership</td></tr>
-  </tbody></table></div>
-  <div class="life">
-   <div><h3>Day 0 · create</h3><ul><li>OPA/Conftest before any repo exists</li><li>FinOps policy on the first infrastructure apply</li><li>Owning team recorded in the catalog</li></ul></div>
-   <div class="ci"><h3>Day 1 · change</h3><ul><li>Local: Gitleaks, Trivy, endpoint-test gate, tests</li><li>CI: Vault OIDC, central OPA policies, gates, tests, audit trail</li><li>Infra CI: plan, FinOps policy, apply</li></ul></div>
-   <div><h3>Day 2 · run</h3><ul><li>Argo CD self-healing for platform add-ons</li><li>Certificates issued and renewed automatically</li><li>Per-service metrics in Grafana</li></ul></div>
-  </div>
-  <p style="margin-top:16px">Known gaps and their enterprise targets are listed openly in <a href="https://github.com/surath-majumdar/platform-core/blob/main/idp/KNOWN_GAPS.md">KNOWN_GAPS.md</a>.</p>
-
- <h3 class="dech">Why it is built this way</h3>
- <div class="dec">
-  <div><b>One golden path before many</b><p>Prove the pattern end to end before copying it; demand for new templates is what justifies growing the platform team.</p></div>
-  <div><b>Governance in its own repo, pulled at run time</b><p>One source of rules, owned by the governance team; a policy change reaches every service on its next run.</p></div>
-  <div><b>Decentralized ownership, central guardrails</b><p>Teams own their services, the platform team owns the paved road, governance owns the rules.</p></div>
-  <div><b>Developer experience: fast feedback locally, enforcement in CI</b><p>A one-line change should not wait for a full CI/CD run to be tested. The same checks answer in seconds on the laptop, then run again in CI, where they cannot be skipped and every run is recorded.</p></div>
-  <div><b>Built-in test automation</b><p>The platform writes a baseline test for every new endpoint and runs the whole suite on every push. Tests are never overwritten or deleted, so they accumulate into a regression suite; a gate blocks any endpoint without one.</p></div>
-  <div><b>Observability and HTTPS built in, not bolted on</b><p>Every service is scraped by Prometheus and visible in Grafana from its first deployment, and gets a certificate automatically; developers write none of it.</p></div>
- </div>
- <p class="vnote" style="margin-top:8px">Each decision is written up as an <a href="https://github.com/surath-majumdar/platform-core/tree/main/docs/adr">architecture decision record</a>.</p>
-
-
- <details>
-  <summary>What each stakeholder gets</summary>
- <div class="tscroll"><table class="concepts"><thead><tr><th>Stakeholder</th><th>What they get</th></tr></thead><tbody>
-  <tr><td>Developers</td><td>Self-service in minutes, fast local feedback, tests written and run for them</td></tr>
-  <tr><td>Platform team</td><td>One golden path, GitOps, clear ownership boundaries</td></tr>
-  <tr><td>Security</td><td>No stored secrets, secret and container scans before the push, HTTPS by default</td></tr>
-  <tr><td>Governance and audit</td><td>Policy as code at every stage, every pipeline run recorded</td></tr>
-  <tr><td>Finance</td><td>A cost center required on every service and its infrastructure</td></tr>
-  <tr><td>Operations</td><td>Monitoring from the first deployment, self-healing platform add-ons</td></tr>
-  <tr><td>Leadership</td><td>Faster delivery with control built in, measured from request to running service</td></tr>
- </tbody></table></div>
- </details>
-</div></section>
-
-<section class="band project" id="kafka-pac"><div class="wrap">
- <span class="tag">Project 2</span>
- <h2>Policy as code for Confluent Kafka</h2>
- <p>Enterprise mandates for Kafka clusters, enforced automatically in CI before anything reaches the cluster. A team submits a Confluent for Kubernetes manifest; unit-tested OPA policies evaluate it on every pull request and block anything non-compliant, with every run recorded.</p>
- <div class="grid">
-  <div>
-   <video controls preload="metadata" playsinline poster="img/kafka-pac-poster.jpg">
-    <source src="videos/policy-as-code-confluent-kafka-demo.mp4" type="video/mp4">
-   </video>
+ </article>
+ <!-- card: kafka-pac -->
+ <article class="card" id="kafka-pac">
+  <a class="pic" href="projects/kafka-policy-as-code/index.html" tabindex="-1"><img src="projects/kafka-policy-as-code/card.jpg" width="1280" height="720" alt="A Kafka topic with a wrong field name, blocked by two checks"></a>
+  <div class="txt">
+   <span class="tag">Project 2</span>
+   <h3><a href="projects/kafka-policy-as-code/index.html">Policy as code for Confluent Kafka</a></h3>
+   <p>Enterprise mandates for Kafka clusters, enforced automatically in CI before anything reaches the cluster.</p>
+   <ul><li>A non-compliant cluster is blocked by <b>seven mandates</b>, each with a message that says what to fix</li><li>An exception needs an approved change request</li><li>CI proves both directions: good manifests pass and bad ones are blocked</li></ul>
+   <div class="links"><a href="projects/kafka-policy-as-code/index.html">Video and details</a><a class="alt" href="https://github.com/surath-majumdar/kafka-policy-as-code">Code on GitHub</a></div>
    <div class="vnote">1 min 42 s · silent, captioned</div>
   </div>
-  <div class="side">
-   <h3>What the video shows</h3>
-   <ul>
-    <li><b>Blocked:</b> a Kafka cluster with 2 replicas and unencrypted storage fails seven mandates</li>
-    <li><b>Fixed step by step:</b> the developer corrects two, and the other five stay blocked</li>
-    <li><b>Change control:</b> a 15-partition topic passes only with an approved change request (ServiceNow simulated)</li>
-    <li><b>Proven in CI:</b> a real GitHub Actions run passes good manifests and denies every rogue one</li>
-   </ul>
-   <h3>Built with</h3>
-   <p>OPA / Rego · Conftest · Kubeconform · GitHub Actions · Confluent for Kubernetes</p>
-   <div class="links"><a href="https://github.com/surath-majumdar/kafka-policy-as-code">Code on GitHub</a></div>
+ </article>
+ <!-- card: agentic-ai-pac -->
+ <article class="card" id="agentic-ai-pac">
+  <a class="pic" href="projects/agentic-ai-policy-as-code/index.html" tabindex="-1"><img src="projects/agentic-ai-policy-as-code/card.jpg" width="1280" height="720" alt="The Architect, QA and Developer agents and the OPA gate during a run"></a>
+  <div class="txt">
+   <span class="tag">Project 3</span>
+   <h3><a href="projects/agentic-ai-policy-as-code/index.html">Agentic AI that writes governance policies</a></h3>
+   <p>Three AI agents turn a written mandate into a tested policy. They can’t approve their own work.</p>
+   <ul><li>The model runs on a laptop, so company rules never go to an outside AI service</li><li>OPA decides what passes: <b>34 tests</b> and <b>20 of 20 planted bugs</b> caught for the Kafka partitions policy</li><li>If the agents can’t prove a policy, they stop and a person takes over</li></ul>
+   <div class="links"><a href="projects/agentic-ai-policy-as-code/index.html">Video and details</a><a class="alt" href="https://github.com/surath-majumdar/agentic-ai-policy-as-code">Code on GitHub</a></div>
+   <div class="vnote">3 min 59 s · silent, captioned</div>
   </div>
- </div>
-
- <h3 class="dech">How the gate works</h3>
- <p>Every pull request goes through the same steps. If any step fails, the build is red.</p>
- <ol class="flow">
-  <li><b>Pull request</b>A Kafka cluster or topic manifest changes</li>
-  <li><b>Schema check</b>Kubeconform: every field must exist in the Confluent API</li>
-  <li><b>Policy unit tests</b>Conftest: the rules themselves are tested first</li>
-  <li><b>Good manifests</b>Must pass every mandate</li>
-  <li class="deny"><b>Rogue manifests</b>Must be denied, one by one</li>
-  <li class="go"><b>Green build</b>Ready to merge</li>
- </ol>
- <p style="margin-top:16px">A green build proves both directions: good manifests pass <b>and</b> bad ones are blocked. If a rule silently stops working, the build turns red.</p>
-
- <h3 class="dech">What is enforced</h3>
- <div class="tscroll"><table class="concepts"><thead><tr><th>Mandate</th><th>Applies to</th><th>Rule</th></tr></thead><tbody>
-  <tr><td>High availability</td><td>Kafka, KRaft</td><td>At least 3 replicas</td></tr>
-  <tr><td>Encrypted storage</td><td>Kafka, KRaft</td><td><code>gp3-encrypted</code> storage class</td></tr>
-  <tr><td>AWS identity (IRSA)</td><td>Kafka, KRaft, ServiceAccount</td><td>Dedicated ServiceAccount with a valid IAM role ARN</td></tr>
-  <tr><td>Node separation</td><td>Kafka, KRaft</td><td>Hard pod anti-affinity: one replica per node</td></tr>
-  <tr><td>Multi-AZ spread</td><td>Kafka, KRaft</td><td>Hard topology spread across zones</td></tr>
-  <tr><td>Rack awareness</td><td>Kafka</td><td><code>rackAssignment</code> uses the zone label</td></tr>
-  <tr><td>Region restriction</td><td>Kafka, KRaft</td><td>Hard node affinity to <code>us-west-2</code></td></tr>
-  <tr><td>Topic partitions</td><td>KafkaTopic</td><td>Exactly 6, or the exact number approved in a change request</td></tr>
- </tbody></table></div>
- <p style="margin-top:16px">Known gaps are listed openly in the <a href="https://github.com/surath-majumdar/kafka-policy-as-code#known-gaps">README</a>.</p>
-</div></section>
+ </article>
+</div></main>
 
 <footer class="band"><div class="wrap">
  <p>Surath Majumdar · Senior Platform Engineer · <a href="https://www.linkedin.com/in/surath-majumdar/">LinkedIn</a> · <a href="https://github.com/surath-majumdar">GitHub</a></p>
 </div></footer>
-
-<script>
-document.querySelectorAll('.chap').forEach(list => {
-  const v = document.getElementById(list.dataset.video);
-  list.addEventListener('click', e => {
-    const b = e.target.closest('button'); if (!b) return;
-    v.currentTime = Number(b.dataset.t); v.play();
-  });
-});
-</script>
 </body>
 </html>
