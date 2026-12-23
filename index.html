@@ -158,17 +158,18 @@ footer{border-top:1px solid var(--rule)}footer p{color:var(--soft);font-size:15p
    <video controls preload="metadata" playsinline poster="img/kafka-pac-poster.jpg">
     <source src="videos/policy-as-code-confluent-kafka-demo.mp4" type="video/mp4">
    </video>
-   <div class="vnote">About 1 minute · silent, captioned</div>
+   <div class="vnote">1 min 42 s · silent, captioned</div>
   </div>
   <div class="side">
    <h3>What the video shows</h3>
    <ul>
-    <li>A non-compliant manifest (2 replicas, unencrypted storage) pushed to main</li>
-    <li>The CI gate blocks it: replicas, encrypted storage, IRSA role, zone spread, rack awareness, anti-affinity</li>
-    <li>The developer fixes one mandate; that violation clears and the rest stay blocked</li>
+    <li>A manifest with 2 replicas and unencrypted storage: valid for Confluent, but blocked by seven mandates</li>
+    <li>The developer fixes two mandates; those clear and the other five stay blocked</li>
+    <li>A topic over the partition limit passes only with an approved change request (ServiceNow is simulated)</li>
+    <li>The build is green only when good manifests pass and every rogue one is denied, shown in a real GitHub Actions run</li>
    </ul>
    <h3>Built with</h3>
-   <p>OPA / Rego · Conftest · GitHub Actions · Confluent for Kubernetes</p>
+   <p>OPA / Rego · Conftest · Kubeconform · GitHub Actions · Confluent for Kubernetes</p>
    <div class="links"><a href="https://github.com/surath-majumdar/pac_mvp">Code on GitHub</a></div>
   </div>
  </div>
