@@ -43,6 +43,9 @@ table{border-collapse:collapse;width:100%;margin-top:10px}th,td{text-align:left;
 .life{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.5vw,32px);margin-top:14px}.life div{border-top:4px solid var(--teal);padding-top:10px}.life div.ci{border-color:var(--claret)}.life ul{margin:6px 0 0;padding-left:18px}.life li{margin-bottom:5px}
 @media(max-width:760px){.life{grid-template-columns:minmax(0,1fr)}}
 .probs td:last-child{font-weight:700}.concepts td:first-child{font-weight:700;width:26%}.dech{margin-top:34px;font-size:22px}.dec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:12px}.dec div{background:var(--panel);border-radius:10px;padding:14px 16px;border-top:3px solid var(--claret)}.dec p{margin:6px 0 0;font-size:15px}@media(max-width:900px){.dec{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.dec{grid-template-columns:minmax(0,1fr)}}
+.flow{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:26px}.flow li{position:relative;background:var(--panel);border-radius:10px;border-top:3px solid var(--teal);padding:12px 14px;font-size:14px;line-height:1.4}.flow b{display:block;font-size:15px;margin-bottom:3px}.flow li:not(:last-child)::after{content:"\2192";position:absolute;right:-26px;width:26px;text-align:center;top:50%;transform:translateY(-50%);color:var(--soft);font-size:20px;font-weight:700}.flow .deny{border-color:var(--claret)}.flow .go{background:var(--teal);color:var(--bg)}
+@media(max-width:900px){.flow{grid-template-columns:minmax(0,1fr)}.flow li:not(:last-child)::after{content:"\2193";right:auto;left:50%;top:100%;transform:translateX(-50%);height:26px;line-height:26px}}
+@media(max-width:640px){.concepts td:first-child{width:auto}}
 details{margin-top:22px;border-top:1px solid var(--rule);padding-top:14px}summary{cursor:pointer;font-weight:800;font-size:18px}
 footer{border-top:1px solid var(--rule)}footer p{color:var(--soft);font-size:15px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -152,7 +155,7 @@ footer{border-top:1px solid var(--rule)}footer p{color:var(--soft);font-size:15p
 <section class="band project" id="kafka-pac"><div class="wrap">
  <span class="tag">Project 2</span>
  <h2>Policy as code for Confluent Kafka</h2>
- <p>Enterprise mandates for Kafka clusters, enforced automatically in CI before anything reaches the cluster. A team submits a Confluent for Kubernetes manifest; unit-tested OPA policies evaluate it on every push and block anything non-compliant, with every run recorded.</p>
+ <p>Enterprise mandates for Kafka clusters, enforced automatically in CI before anything reaches the cluster. A team submits a Confluent for Kubernetes manifest; unit-tested OPA policies evaluate it on every pull request and block anything non-compliant, with every run recorded.</p>
  <div class="grid">
   <div>
    <video controls preload="metadata" playsinline poster="img/kafka-pac-poster.jpg">
@@ -173,6 +176,31 @@ footer{border-top:1px solid var(--rule)}footer p{color:var(--soft);font-size:15p
    <div class="links"><a href="https://github.com/surath-majumdar/kafka-policy-as-code">Code on GitHub</a></div>
   </div>
  </div>
+
+ <h3 class="dech">How the gate works</h3>
+ <p>Every pull request goes through the same steps. If any step fails, the build is red.</p>
+ <ol class="flow">
+  <li><b>Pull request</b>A Kafka cluster or topic manifest changes</li>
+  <li><b>Schema check</b>Kubeconform: every field must exist in the Confluent API</li>
+  <li><b>Policy unit tests</b>Conftest: the rules themselves are tested first</li>
+  <li><b>Good manifests</b>Must pass every mandate</li>
+  <li class="deny"><b>Rogue manifests</b>Must be denied, one by one</li>
+  <li class="go"><b>Green build</b>Ready to merge</li>
+ </ol>
+ <p style="margin-top:16px">A green build proves both directions: good manifests pass <b>and</b> bad ones are blocked. If a rule silently stops working, the build turns red.</p>
+
+ <h3 class="dech">What is enforced</h3>
+ <div class="tscroll"><table class="concepts"><thead><tr><th>Mandate</th><th>Applies to</th><th>Rule</th></tr></thead><tbody>
+  <tr><td>High availability</td><td>Kafka, KRaft</td><td>At least 3 replicas</td></tr>
+  <tr><td>Encrypted storage</td><td>Kafka, KRaft</td><td><code>gp3-encrypted</code> storage class</td></tr>
+  <tr><td>AWS identity (IRSA)</td><td>Kafka, KRaft, ServiceAccount</td><td>Dedicated ServiceAccount with a valid IAM role ARN</td></tr>
+  <tr><td>Node separation</td><td>Kafka, KRaft</td><td>Hard pod anti-affinity: one replica per node</td></tr>
+  <tr><td>Multi-AZ spread</td><td>Kafka, KRaft</td><td>Hard topology spread across zones</td></tr>
+  <tr><td>Rack awareness</td><td>Kafka</td><td><code>rackAssignment</code> uses the zone label</td></tr>
+  <tr><td>Region restriction</td><td>Kafka, KRaft</td><td>Hard node affinity to <code>us-west-2</code></td></tr>
+  <tr><td>Topic partitions</td><td>KafkaTopic</td><td>Exactly 6, or the exact number approved in a change request</td></tr>
+ </tbody></table></div>
+ <p style="margin-top:16px">Known gaps are listed openly in the <a href="https://github.com/surath-majumdar/kafka-policy-as-code#known-gaps">README</a>.</p>
 </div></section>
 
 <footer class="band"><div class="wrap">
