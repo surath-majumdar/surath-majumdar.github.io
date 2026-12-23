@@ -26,10 +26,18 @@
  </ul>
  <div class="grid" id="video">
   <div>
-   <video controls preload="metadata" playsinline poster="poster.jpg">
+   <video id="v-kafka" controls preload="metadata" playsinline poster="poster.jpg">
     <source src="demo.mp4" type="video/mp4">
    </video>
-   <div class="vnote">1 min 42 s · silent, captioned</div>
+   <div class="vnote">1 min 42 s · silent, captioned · jump to a chapter:</div>
+   <ul class="chap" data-video="v-kafka">
+    <li><button data-t="0"><time>0:00</time> Intro</button></li>
+    <li><button data-t="4"><time>0:04</time> 1 · Blocked by policy</button></li>
+    <li><button data-t="28"><time>0:28</time> 2 · Fixed step by step</button></li>
+    <li><button data-t="46"><time>0:46</time> 3 · Change control</button></li>
+    <li><button data-t="63"><time>1:03</time> 4 · Wrong field name</button></li>
+    <li><button data-t="72"><time>1:12</time> 5 · Proven in CI</button></li>
+   </ul>
   </div>
   <div class="side">
    <h3>What the video shows</h3>

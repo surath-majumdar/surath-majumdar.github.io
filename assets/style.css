@@ -53,3 +53,4 @@ footer{border-top:1px solid var(--rule)}footer p{color:var(--soft);font-size:15p
 /* The whole card opens its project */
 .card{position:relative}.card h3 a::after{content:"";position:absolute;inset:0}.card .links{position:relative;z-index:1}
 .card:hover{outline:2px solid var(--teal)}.about{font-size:clamp(16px,1.4vw,18px)}
+.chap time{color:var(--teal);margin-right:3px;font-variant-numeric:tabular-nums}
