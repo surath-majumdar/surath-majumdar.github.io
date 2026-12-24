@@ -54,3 +54,6 @@ footer{border-top:1px solid var(--rule)}footer p{color:var(--soft);font-size:15p
 .card{position:relative}.card h3 a::after{content:"";position:absolute;inset:0}.card .links{position:relative;z-index:1}
 .card:hover{outline:2px solid var(--teal)}.about{font-size:clamp(16px,1.4vw,18px)}
 .chap time{color:var(--teal);margin-right:3px;font-variant-numeric:tabular-nums}
+/* The player's controls get their own strip under the picture, so they never cover the chapter bar in the video */
+.grid>div:first-child{container-type:inline-size}.grid video{height:calc(56.25cqw + 84px);object-position:top}
+.chap button.on{border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal)}

@@ -110,14 +110,6 @@
  <p>Surath Majumdar · Senior Platform Engineer · <a href="https://www.linkedin.com/in/surath-majumdar/">LinkedIn</a> · <a href="https://github.com/surath-majumdar">GitHub</a></p>
 </div></footer>
 
-<script>
-document.querySelectorAll('.chap').forEach(list => {
-  const v = document.getElementById(list.dataset.video);
-  list.addEventListener('click', e => {
-    const b = e.target.closest('button'); if (!b) return;
-    v.currentTime = Number(b.dataset.t); v.play();
-  });
-});
-</script>
+<script src="../../assets/chapters.js"></script>
 </body>
 </html>
